@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2B1F5C">
+<title>Hey Alex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F1F8; --sheet:#FFFFFF; --ink:#1E1638; --link:#4B36B5; --quote:#F1EDFC; --band:#2B1F5C; --bandink:#F6F3FF;
+  --go:#FF7A52; --flag:#B3261E; --flagbg:#FBE3E0; --muted:#5C5577; --line:#DDD8EA;
+  --display:"Fraunces",Georgia,serif;
+  --read:"DM Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#151027; --sheet:#211938; --ink:#F1EEFA; --link:#BBA8FF; --quote:#2B2148; --band:#34267A; --bandink:#F6F3FF;
+    --flag:#FF9C8F; --flagbg:#4A2230; --muted:#A9A1C4; --line:#372C5C; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--read);font-size:17px;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 56px}
+.top{background:var(--band);color:var(--bandink);padding:24px 0 28px;border-radius:0 0 28px 28px}
+.top .wrap{padding-bottom:0}
+.mark{font-family:var(--display);font-style:italic;font-weight:600;font-size:1.25rem;margin:0;color:var(--go)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,11.5vw,4rem);line-height:1;letter-spacing:-.015em;margin:16px 0 12px;text-wrap:balance}
+.when{margin:0;opacity:.85;font-size:.95rem}
+main{padding-top:12px}
+.draft{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:20px 18px 18px;margin:16px 0}
+.draft.hot{border:2px solid var(--flag)}
+.draft h2{font-family:var(--display);font-weight:600;font-size:1.65rem;line-height:1.1;margin:0}
+.re{margin:4px 0 12px;color:var(--muted);font-size:.95rem}
+.chip{display:table;font-size:.88rem;font-weight:700;border-radius:8px;padding:4px 10px;margin:0 0 10px}
+.chip.risk{background:var(--flagbg);color:var(--flag)}
+.chip.tag{background:var(--quote);color:var(--link)}
+.gist{margin:0 0 10px}
+.times{margin:0 0 14px;font-weight:700}
+.reply{position:relative;background:var(--quote);border-radius:12px;padding:14px 16px;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply.shut{max-height:12.5em;overflow:hidden}
+.reply.shut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.4em;border-radius:0 0 12px 12px;background:linear-gradient(transparent,var(--quote))}
+mark{background:var(--flagbg);color:var(--flag);font-weight:700;padding:0 3px;border-radius:4px}
+.more{background:none;border:0;color:var(--link);font:inherit;font-weight:700;padding:8px 0;margin:0 0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.notes{list-style:none;margin:8px 0 0;padding:0}
+.notes li{padding:10px 12px;border-radius:10px;margin-top:8px;border:1px solid var(--line);font-size:.97rem}
+.notes li.fill{background:var(--flagbg);border-color:transparent;color:var(--flag);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.go,.copy{font-family:var(--read);font-weight:700;font-size:1.05rem;border-radius:12px;min-height:52px;padding:12px 22px;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.go{background:var(--go);color:#1E1638;border:2px solid var(--go);flex:1 1 220px}
+.go.send{flex:1 1 100%}
+.go:disabled{opacity:.6;cursor:default}
+.copy{background:transparent;color:var(--ink);border:2px solid var(--line);flex:1 1 auto}
+.go:focus-visible,.copy:focus-visible,.more:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.sent{margin:0;font-weight:700;color:var(--link)}
+.err{margin:10px 0 0;color:var(--flag);font-weight:700;font-size:.95rem}
+section{margin-top:34px}
+h3{font-family:var(--display);font-weight:600;font-size:1.35rem;margin:0 0 8px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{padding:12px 2px;border-bottom:1px solid var(--line)}
+.list label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.list input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--link);flex:none}
+.list input:checked+span{text-decoration:line-through;color:var(--muted)}
+.list small{display:block;color:var(--muted);font-size:.9rem}
+.foot{margin-top:40px;color:var(--muted);font-size:.9rem}
+.foot a{color:var(--link);font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="mark">Hey Alex</p>
+    <h1 id="say">Checking the inbox</h1>
+    <p class="when" id="when">&nbsp;</p>
+  </div>
+</header>
+<main class="wrap">
+  <div id="drafts"></div>
+  <section id="todoBox" hidden><h3>Only you can do these</h3><ul class="list" id="todo"></ul></section>
+  <section id="skipBox" hidden><h3>Left without a draft</h3><ul class="list" id="skip"></ul></section>
+  <section id="doneBox" hidden><h3>Sent or cleared</h3><ul class="list" id="done"></ul></section>
+  <section id="voiceBox" hidden><h3>What your edits have taught me</h3><ul class="list" id="voice"></ul></section>
+  <p class="foot">Every reply here is sitting in your <a href="https://mail.google.com/mail/#drafts" target="_blank" rel="noopener">Gmail drafts</a>. Nothing sends until you send it. If you edit a draft in Gmail, this page keeps showing the first version.</p>
+</main>
+<script>
+(function(){
+var TZ='America/Chicago', $=function(id){return document.getElementById(id)}, CFG={}, tok=null, client=null, waiting=null, left=0;
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function stamp(iso){var d=new Date(iso);if(isNaN(d))return '';
+  return d.toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(isNaN(m))return '';
+  if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');
+  var d=Math.round(h/24);return d+(d===1?' day ago':' days ago')}
+function words(n){return ['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][n]||String(n)}
+function fillBody(box,text){var re=/\[[A-Z][A-Z ]{2,}(?::[^\]]*)?\]/g,last=0,m;
+  while((m=re.exec(text))){if(m.index>last)box.appendChild(document.createTextNode(text.slice(last,m.index)));
+    box.appendChild(el('mark',null,m[0]));last=m.index+m[0].length}
+  if(last<text.length)box.appendChild(document.createTextNode(text.slice(last)))}
+function safeUrl(u){return /^https:\/\/mail\.google\.com\//.test(u||'')?u:'https://mail.google.com/mail/#drafts'}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function isSent(d){return store('ha-sent:'+d.id)==='1'}
+function headline(n){$('say').textContent=n?(words(n)+(n===1?' reply is':' replies are')+' ready for you.'):'Nothing waiting on you.';
+  document.title=n?('Hey Alex ('+n+')'):'Hey Alex'}
+
+function gmail(path,opt){opt=opt||{};opt.headers={Authorization:'Bearer '+tok.v,'Content-Type':'application/json'};
+  return fetch('https://gmail.googleapis.com/gmail/v1/users/me/'+path,opt).then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+    if(!r.ok)throw new Error((j.error&&j.error.message)||('Gmail answered '+r.status+'.'));return j})})}
+function signIn(){return new Promise(function(ok,no){
+  if(tok&&tok.exp>Date.now())return ok();
+  if(!(window.google&&google.accounts&&google.accounts.oauth2))return no(new Error('Google sign-in has not loaded. Reload the page and try again.'));
+  if(!client)client=google.accounts.oauth2.initTokenClient({client_id:CFG.google_client_id,scope:'https://www.googleapis.com/auth/gmail.compose',login_hint:CFG.email||'',
+    callback:function(r){var w=waiting;waiting=null;if(!w)return;
+      if(!r||r.error||!r.access_token)return w.no(new Error('Google sign-in did not finish.'));
+      tok={v:r.access_token,exp:Date.now()+((+r.expires_in||3000)-120)*1000};
+      gmail('profile').then(function(p){var who=String(p.emailAddress||'');
+        if(CFG.email&&who.toLowerCase()!==CFG.email.toLowerCase())throw new Error('That is '+who+'. Sign in as '+CFG.email+'.');w.ok()})
+        .catch(function(e){tok=null;w.no(e)})},
+    error_callback:function(){var w=waiting;waiting=null;if(w)w.no(new Error('Google sign-in was closed or blocked. Open this page in Safari or Chrome and try again.'))}});
+  waiting={ok:ok,no:no};client.requestAccessToken({prompt:''})})}
+function sender(d,acts){var name=d.to_name||'them',b=el('button','go send','Send now'),msg=el('p','err'),armed=0,timer;b.type='button';msg.hidden=true;
+  function reset(){armed=0;b.disabled=false;b.textContent='Send now'}
+  function fail(e){msg.textContent=((e&&e.message)||'Something went wrong.')+' You can still send it from Gmail.';msg.hidden=false;reset()}
+  b.onclick=function(){msg.hidden=true;
+    if(!armed){b.disabled=true;signIn().then(function(){armed=1;b.disabled=false;b.textContent='Tap again to send to '+name;
+      clearTimeout(timer);timer=setTimeout(reset,7000)},fail);return}
+    clearTimeout(timer);b.disabled=true;b.textContent='Sending';
+    gmail('drafts/send',{method:'POST',body:JSON.stringify({id:d.id})}).then(function(){store('ha-sent:'+d.id,'1');
+      acts.textContent='';acts.appendChild(el('p','sent','Sent to '+name+'.'));left=Math.max(0,left-1);headline(left)},fail)};
+  acts.appendChild(b);return msg}
+
+function card(d){
+  var a=el('article','draft'+(d.risk?' hot':'')), name=d.to_name||'Someone';
+  a.appendChild(el('h2',null,name));
+  a.appendChild(el('p','re',(d.subject||'No subject')+(d.received_at?', came in '+stamp(d.received_at):'')));
+  if(d.risk)a.appendChild(el('p','chip risk','Retention risk: '+d.risk));
+  if(d.tag)a.appendChild(el('p','chip tag',d.tag));
+  if(d.gist)a.appendChild(el('p','gist',d.gist));
+  if(d.times)a.appendChild(el('p','times','Times offered: '+d.times));
+  var body=String(d.body||''), r=el('div','reply'); fillBody(r,body); a.appendChild(r);
+  if(body.length>520){r.classList.add('shut');var t=el('button','more','Show the whole reply');t.type='button';
+    t.onclick=function(){var s=r.classList.toggle('shut');t.textContent=s?'Show the whole reply':'Show less'};a.appendChild(t)}
+  var notes=el('ul','notes');
+  (d.fill||[]).forEach(function(f){notes.appendChild(el('li','fill','Fill in before sending: '+f))});
+  if(d.context){var hi=el('li');hi.appendChild(el('b',null,'History I used: '));hi.appendChild(document.createTextNode(d.context));notes.appendChild(hi)}
+  if(d.alt){var li=el('li');li.appendChild(el('b',null,'Another way to answer: '));li.appendChild(document.createTextNode(d.alt));notes.appendChild(li)}
+  if(notes.children.length)a.appendChild(notes);
+  var acts=el('div','acts'), err=null; a.appendChild(acts);
+  if(isSent(d)){acts.appendChild(el('p','sent','Sent to '+name+'.'));return a}
+  if(CFG.google_client_id&&d.id&&!(d.fill||[]).length)err=sender(d,acts);
+  var go=el('a',err?'copy':'go',err?'Edit in Gmail':'Open in Gmail to send'); go.href=safeUrl(d.gmail); go.target='_blank'; go.rel='noopener';
+  var cp=el('button','copy','Copy reply'); cp.type='button';
+  cp.onclick=function(){var ok=function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy reply'},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(body).then(ok,function(){cp.textContent='Copy failed'});
+    else cp.textContent='Copy failed'};
+  acts.appendChild(go);acts.appendChild(cp);if(err)a.appendChild(err);return a}
+
+function rows(boxId,listId,items,make){var box=$(boxId),ul=$(listId);if(!items||!items.length)return;
+  items.forEach(function(it){ul.appendChild(make(it))});box.hidden=false}
+function line(main,sub){var li=el('li');li.appendChild(document.createTextNode(main));if(sub)li.appendChild(el('small',null,sub));return li}
+
+function show(data){
+  var all=data.drafts||[], drafts=all.filter(function(d){return d.risk}).concat(all.filter(function(d){return !d.risk}));
+  left=drafts.filter(function(d){return !isSent(d)}).length; headline(left);
+  $('when').textContent=data.checked_at?('Inbox checked '+ago(data.checked_at)+', '+stamp(data.checked_at)+' Central'):'';
+  var box=$('drafts');drafts.forEach(function(d){box.appendChild(card(d))});
+  if(!drafts.length)box.appendChild(el('p','gist','Hey Alex checks your work inbox about once an hour on weekdays from 7am to 6pm Central, and once more at 8pm. New replies show up here and in Slack.'));
+  rows('todoBox','todo',data.todo,function(t){var li=el('li'),lab=el('label'),cb=el('input'),sp=el('span');cb.type='checkbox';
+    var key='ha-todo:'+(t.text||'');cb.checked=store(key)==='1';cb.onchange=function(){store(key,cb.checked?'1':'0')};
+    sp.appendChild(document.createTextNode(t.text||''));if(t.who)sp.appendChild(el('small',null,'Asked by '+t.who));
+    lab.appendChild(cb);lab.appendChild(sp);li.appendChild(lab);return li});
+  rows('skipBox','skip',data.skipped,function(s){return line((s.who||'Someone')+', "'+(s.subject||'')+'"',s.why)});
+  rows('doneBox','done',(data.cleared||[]).slice(0,8),function(c){
+    var what=c.outcome||'No longer in drafts';
+    return line((c.to_name||'Someone')+', "'+(c.subject||'')+'"',what+(c.cleared_at?', '+stamp(c.cleared_at):'')+(c.note?'. '+c.note:''))});
+  rows('voiceBox','voice',data.voice,function(v){return line(String(v))});
+}
+function load(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function linkKey(){var re=/(?:^|[#?&])k=([A-Za-z0-9_-]{16,80})/,m=re.exec(location.hash||'')||re.exec(location.search||'');
+  if(m){store('ha-key',m[1]);return m[1]}return store('ha-key')||''}
+var KEY=linkKey();
+if(!KEY){
+  $('say').textContent='Open this from your Slack link.';
+  $('when').textContent='This page opens from the private link Hey Alex sends you in Slack. Tap it once and this browser will remember it.';
+}else load('config.json').catch(function(){return {}}).then(function(c){CFG=c||{};
+  if(CFG.google_client_id){var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;document.head.appendChild(s)}
+  return load('d/'+KEY+'.json')}).then(show).catch(function(){
+  $('say').textContent='Could not load the latest run.';
+  $('when').textContent='Reload the page, or open the newest link from Slack. Your Gmail drafts are linked below.';
+});
+})();
+</script>
+</body>
+</html>

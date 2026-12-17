@@ -1,0 +1,6 @@
+# Private run data. The file name is the secret link key and the contents are email drafts.
+d/
+# Live settings (inbox address, Google client ID). Copy config.example.json to config.json.
+config.json
+.vercel
+.DS_Store
